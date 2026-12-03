@@ -60,6 +60,9 @@ jobs:
                   dt = datetime.strptime(weeks[w][0][0], "%Y-%m-%d")
                   month = dt.strftime("%b")
                   if month != prev_month:
+                      # Month abbreviations need at least two columns of space.
+                      if month_labels and w - month_labels[-1][0] < 2:
+                          month_labels.pop()
                       month_labels.append((w, month))
                       prev_month = month
 
